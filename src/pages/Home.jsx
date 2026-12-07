@@ -5,6 +5,8 @@ import { ArrowRight, Cap, User, Building } from '../components/Icons.jsx'
 import { useI18n } from '../i18n/index.jsx'
 
 const AUD_ICONS = [Cap, User, Building]
+// One photo per pillar, in the order of home.pillars.
+const PILLAR_PHOTOS = ['/photos/obuka.webp', '/photos/oprema.webp', '/photos/suradnja.webp']
 
 export default function Home() {
   const { t } = useI18n()
@@ -14,7 +16,8 @@ export default function Home() {
       {/* ---- Hero ---------------------------------------------------- */}
       <section className="hero">
         <Mark className="hero__mark" />
-        <div className="wrap hero__in">
+        <div className="wrap hero__grid">
+        <div className="hero__in">
           <div className="dot-rule" aria-hidden="true" />
           <h1 style={{ marginTop: 28 }}>
             {t('home.heroTitle').map((line, i) => (
@@ -33,6 +36,12 @@ export default function Home() {
             <Link to="/tools" className="btn btn--ghost btn--lg">{t('home.ctaTools')}</Link>
           </div>
         </div>
+        <div className="hero__media">
+          <img className="hero__photo" src="/photos/radionica.webp" alt={t('home.photos.space')} width="960" height="1280" fetchpriority="high" />
+          <img className="hero__inset" src="/photos/elektronika.webp" alt={t('home.photos.bench')} width="640" height="640" />
+          <span className="hero__dot" aria-hidden="true" />
+        </div>
+        </div>
       </section>
 
       {/* ---- What CTRL is -------------------------------------------- */}
@@ -43,8 +52,9 @@ export default function Home() {
           <p className="lead mt-3">{t('home.whatLead')}</p>
 
           <div className="grid pillars mt-4">
-            {t('home.pillars').map((p) => (
+            {t('home.pillars').map((p, i) => (
               <article key={p.n} className="pillar">
+                <img className="pillar__img" src={PILLAR_PHOTOS[i]} alt={p.a} width="960" height="720" loading="lazy" />
                 <span className="pillar__n">{p.n.toUpperCase()}</span>
                 <h3>{p.t}</h3>
                 <p>{p.d}</p>

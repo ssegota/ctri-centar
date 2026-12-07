@@ -260,7 +260,11 @@ table.t tbody tr:hover { background: var(--bg-alt); }
 
 /* ===== Hero ============================================================= */
 .hero { position: relative; background: var(--hero-bg); color: var(--hero-fg); overflow: hidden; }
-.hero__in { position: relative; z-index: 2; padding-block: clamp(72px, 12vw, 132px) clamp(88px, 13vw, 148px); max-width: 780px; }
+.hero__grid {
+  position: relative; z-index: 2; display: grid; align-items: center;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 420px); gap: clamp(56px, 7vw, 104px);
+}
+.hero__in { padding-block: clamp(72px, 12vw, 132px) clamp(88px, 13vw, 148px); max-width: 780px; }
 .hero h1 { color: var(--hero-fg); }
 .hero__tag { margin-top: 30px; color: var(--teal); font-weight: 700; font-size: clamp(.95rem, 1.6vw, 1.08rem); letter-spacing: .01em; }
 .hero__lead { margin-top: 20px; color: var(--hero-muted); font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 56ch; }
@@ -273,10 +277,35 @@ table.t tbody tr:hover { background: var(--bg-alt); }
 }
 @media (max-width: 900px) { .hero__mark { right: -32%; bottom: -18%; opacity: .1; } }
 
+/* Photos of the Centre: the room itself, with the electronics bench pinned
+   over its corner and the brand's coral square as the pin. */
+.hero__media { position: relative; }
+.hero__photo {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%;
+  border-radius: var(--r-xl); box-shadow: var(--shadow-lg); background: var(--surface-2);
+}
+.hero__inset {
+  position: absolute; left: -12%; bottom: 7%; width: 46%; height: auto; aspect-ratio: 1; object-fit: cover;
+  border-radius: var(--r-lg); border: 6px solid var(--hero-bg); box-shadow: var(--shadow-lg);
+  background: var(--surface-2);
+}
+.hero__dot { position: absolute; top: -9px; right: 32px; width: 18px; height: 18px; background: var(--brand-coral); border-radius: 2px; }
+@media (max-width: 960px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero__in { padding-bottom: 44px; }
+  .hero__media { margin-bottom: clamp(72px, 12vw, 104px); }
+  .hero__photo { aspect-ratio: 4 / 3; object-position: 50% 48%; }
+  .hero__inset { left: auto; right: 18px; bottom: -36px; width: min(36%, 220px); border-width: 4px; }
+}
+
 /* ===== Home sections ==================================================== */
 .pillars { grid-template-columns: repeat(3, 1fr); gap: 20px; }
 @media (max-width: 880px) { .pillars { grid-template-columns: 1fr; } }
-.pillar { padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); }
+.pillar { padding: 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+.pillar__img {
+  width: calc(100% + 52px); max-width: none; height: auto; margin: -26px -26px 24px;
+  aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2);
+}
 .pillar__n {
   font-size: .72rem; font-weight: 900; letter-spacing: .14em; color: var(--brand-coral);
   display: block; margin-bottom: 14px;

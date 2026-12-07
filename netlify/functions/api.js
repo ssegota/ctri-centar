@@ -15,6 +15,8 @@ import {
   createMemberAccount, makeRef, publicUser, resetMemberPassword,
 } from './_lib/domain.js'
 import { isValidDate } from '../../src/lib/schedule.js'
+import { inviteMail } from '../../src/lib/invite.js'
+import { notifyAddress, sendMail } from './_lib/mail.js'
 
 const MIN_PASSWORD = 10
 const MAX_TOOLS_PER_BOOKING = 12
@@ -193,8 +195,9 @@ async function handleSetPassword(req, url) {
 /* ========================================================================== */
 
 const APP_TYPES = ['student', 'individual', 'company']
+const APP_TYPE_HR = { student: 'student', individual: 'privatna osoba', company: 'tvrtka' }
 
-async function handleCreateApplication(req) {
+async function handleCreateApplication(req, url) {
   const body = await readJson(req)
   const type = APP_TYPES.includes(body.type) ? body.type : null
   if (!type) throw bad('invalid type', 'bad_type')
@@ -253,8 +256,29 @@ async function handleCreateApplication(req) {
   const id = randomId(9)
   await updateDoc(KEYS.applications, (apps) => {
     ref = makeRef(apps)
-    apps[id] = { id, ref, type, status: 'pending', data, createdAt: new Date().toISOString(), decidedAt: null, decidedBy: null, note: '', userId: null }
+    apps[id] = { id, ref, type, lang: body.lang === 'en' ? 'en' : 'hr', status: 'pending', data, createdAt: new Date().toISOString(), decidedAt: null, decidedBy: null, note: '', userId: null }
     return apps
+  })
+
+  const org = data.companyName || data.institution || data.occupation
+  await sendMail({
+    to: notifyAddress(),
+    replyTo: email, // answering the notice writes to the applicant
+    subject: `Nova prijava ${ref}: ${firstName} ${lastName}`,
+    text: [
+      `Nova prijava za korištenje CTRL-a (${APP_TYPE_HR[type]}).`,
+      '',
+      `Ime i prezime: ${firstName} ${lastName}`,
+      `E-mail: ${email}`,
+      data.phone ? `Telefon: ${data.phone}` : null,
+      org ? `Ustanova / tvrtka: ${org}` : null,
+      data.projectTitle ? `Projekt: ${data.projectTitle}` : null,
+      '',
+      'Obrazloženje:',
+      motivation,
+      '',
+      `Pregled i odobrenje: ${url.origin}/admin`,
+    ].filter((l) => l != null).join('\n'),
   })
 
   return json({ ok: true, ref }, { status: 201 })
@@ -293,15 +317,16 @@ async function handleApproveApplication(req, url, id) {
     await sessionSecret(),
   )
 
-  return json({
-    user: publicUser(user),
-    credentials: {
-      username: user.username,
-      password,
-      inviteUrl: `${url.origin}/set-password?token=${encodeURIComponent(inviteToken)}`,
-      expiresInDays: INVITE_DAYS,
-    },
-  })
+  const credentials = {
+    username: user.username,
+    password,
+    inviteUrl: `${url.origin}/set-password?token=${encodeURIComponent(inviteToken)}`,
+    expiresInDays: INVITE_DAYS,
+    lang: app.lang || 'hr',
+  }
+  const mail = await sendMail({ to: d.email, ...inviteMail(credentials.lang, `${d.firstName} ${d.lastName}`, credentials) })
+
+  return json({ user: publicUser(user), credentials, mail: { to: d.email, ...mail } })
 }
 
 async function handleRejectApplication(req, id) {
@@ -631,7 +656,7 @@ export default async function handler(req, context) {
     if (path === '/auth/set-password' && method === 'POST') return await handleSetPassword(req, url)
 
     /* --- public application form --- */
-    if (path === '/applications' && method === 'POST') return await handleCreateApplication(req)
+    if (path === '/applications' && method === 'POST') return await handleCreateApplication(req, url)
 
     /* --- admin: applications --- */
     if (path === '/admin/applications' && method === 'GET') {

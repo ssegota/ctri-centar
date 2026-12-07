@@ -77,10 +77,12 @@ There is still no public sign-up; the flow is deliberate:
    password, which burns the link and invalidates any other session.
 5. **Book** — `/book`, or the button on any equipment page.
 
-Approval never emails anyone. The admin copies the details and sends them
-however they like. To add email later, send `credentials.inviteUrl` from
-`handleApproveApplication` in `netlify/functions/api.js` — everything else is
-already in place.
+With SMTP configured (see `.env.example`), approval mails the invite to the
+applicant in the language they applied in, and every new application is
+announced to `NOTIFY_EMAIL`. The panel shows whether the invite went out; when
+it did not (no SMTP, or the server refused), it shows the same message for
+copying, as before. Mail lives in `netlify/functions/_lib/mail.js`, the invite
+text in `src/lib/invite.js`.
 
 Admins can also create accounts directly (**Korisnici → Dodaj korisnika**),
 reset a member's password, promote or demote admins, and deactivate accounts.

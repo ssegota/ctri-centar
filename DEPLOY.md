@@ -89,6 +89,34 @@ drugi dobije adresu.
 
 ---
 
+**9. Mail — na serveru.** Bez ovoga stranica radi, ali pozivni mail se ne
+šalje (admin ga kopira) i nema obavijesti o novim prijavama.
+
+```bash
+sudo touch /etc/ctrl.env && sudo chmod 600 /etc/ctrl.env && sudoedit /etc/ctrl.env
+```
+
+U datoteku (vrijednosti kao u `.env.example`):
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=sbaressis@unipu.hr
+SMTP_PASS=app-lozinka
+MAIL_FROM="CTRL <sbaressis@unipu.hr>"
+NOTIFY_EMAIL=sbaressis@unipu.hr
+```
+
+```bash
+sudo systemctl restart ctrl
+```
+
+Provjera: pošalji probnu prijavu na `/apply`. Obavijest mora stići na
+`NOTIFY_EMAIL`. Ako ne stigne, `journalctl -u ctrl` pokazuje `[mail]` grešku
+(npr. odlazni port 465 zatvoren na VPS-u, tada probaj `SMTP_PORT=587`).
+
+---
+
 ## Svaki sljedeći deploy
 
 Push na `main`. Workflow pokreće API testove, builda, rsynca na

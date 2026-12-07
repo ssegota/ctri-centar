@@ -21,7 +21,7 @@ const EMPTY = {
 }
 
 export default function Apply() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const [type, setType] = useState('student')
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -59,7 +59,7 @@ export default function Apply() {
     }
     setBusy(true)
     try {
-      const res = await api.post('/applications', { type, data: form })
+      const res = await api.post('/applications', { type, lang, data: form })
       setDone(res.ref)
       window.scrollTo(0, 0)
     } catch (err) {

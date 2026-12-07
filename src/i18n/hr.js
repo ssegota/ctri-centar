@@ -34,6 +34,11 @@ export default {
     ctaApply: 'Prijavite se za korištenje',
     ctaTools: 'Pregledajte opremu',
 
+    photos: {
+      space: 'Radionica CTRL-a: stolna bušilica i radni stolovi s alatom duž cijele prostorije',
+      bench: 'Elektronički laboratorij: multimetar, generator funkcija, laboratorijski izvor i osciloskop',
+    },
+
     whatEyebrow: 'Što je CTRL',
     whatTitle: 'Prostor između ideje i proizvoda.',
     whatLead:
@@ -43,16 +48,19 @@ export default {
       {
         n: 'Znanje',
         t: 'Obuka prije prvog reza',
+        a: 'Upoznavanje s mjernim instrumentima u elektroničkom laboratoriju',
         d: 'Svaki korisnik prolazi uvodnu obuku za prostor, a za strojeve s povećanim rizikom i zasebnu obuku. Nitko ne ostaje sam pred strojem koji prvi put vidi.',
       },
       {
         n: 'Infrastruktura',
         t: 'Oprema koja se inače ne isplati',
+        a: 'Preklopna pila na radnom stolu, iza nje stolna bušilica',
         d: 'Osciloskopi, 3D pisač sa zatvorenom komorom, 3D skener, stolna pila i laboratorijski izvori. To je oprema koju pojedinac ili rani startup teško opravda, a bez koje se ne dolazi do prototipa.',
       },
       {
         n: 'Suradnja',
         t: 'Ljudi za susjednim stolom',
+        a: 'Dvoje ljudi zajedno radi za elektroničkim radnim stolom',
         d: 'Studenti, inženjeri i osnivači dijele isti prostor. Najveći dio vrijednosti Centra ne nalazi se u opremi nego u razgovoru koji se vodi dok ona radi.',
       },
     ],
@@ -415,6 +423,10 @@ export default {
       rejected: 'Odbijeno',
       createdTitle: 'Račun je otvoren',
       createdLead: 'Pošaljite korisniku ove podatke. Poveznica vrijedi 14 dana i traži postavljanje vlastite lozinke.',
+      createdLeadMailed: 'Podaci ostaju ovdje dok ne zatvorite karticu. Poveznica vrijedi 14 dana i traži postavljanje vlastite lozinke.',
+      mailSent: 'Pozivni mail poslan je na {email}.',
+      mailOff: 'Automatsko slanje mailova nije uključeno (SMTP nije postavljen). Kopirajte poruku ispod i pošaljite je na {email}.',
+      mailFailed: 'Pozivni mail na {email} nije poslan. Kopirajte poruku ispod i pošaljite je ručno.',
       username: 'Korisničko ime',
       tempPassword: 'Privremena lozinka',
       inviteLink: 'Poveznica za aktivaciju',

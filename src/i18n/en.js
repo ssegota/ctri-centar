@@ -34,6 +34,11 @@ export default {
     ctaApply: 'Apply for access',
     ctaTools: 'Browse the equipment',
 
+    photos: {
+      space: 'The CTRL workshop: a drill press and workbenches with tools along the whole room',
+      bench: 'The electronics lab: multimeter, function generator, bench power supply and oscilloscope',
+    },
+
     whatEyebrow: 'What CTRL is',
     whatTitle: 'The space between an idea and a product.',
     whatLead:
@@ -43,16 +48,19 @@ export default {
       {
         n: 'Knowledge',
         t: 'Training before the first cut',
+        a: 'Getting to know the measuring instruments in the electronics lab',
         d: 'Every member goes through a general induction, and a separate one for each higher-risk machine. Nobody is left alone in front of a machine they are seeing for the first time.',
       },
       {
         n: 'Infrastructure',
         t: 'Equipment that rarely pays for itself alone',
+        a: 'A sliding mitre saw on a workbench, a drill press behind it',
         d: 'Oscilloscopes, an enclosed-chamber 3D printer, a 3D scanner, a table saw and lab power supplies: kit an individual or early-stage startup struggles to justify, and without which no prototype gets made.',
       },
       {
         n: 'Collaboration',
         t: 'People at the next bench',
+        a: 'Two people working together at an electronics bench',
         d: 'Students, engineers and founders share the same room. Most of the Centre’s value is not in the equipment but in the conversation that happens while it runs.',
       },
     ],
@@ -415,6 +423,10 @@ export default {
       rejected: 'Declined',
       createdTitle: 'Account created',
       createdLead: 'Send these details to the member. The link is valid for 14 days and requires them to set their own password.',
+      createdLeadMailed: 'The details stay here until you close this card. The link is valid for 14 days and requires them to set their own password.',
+      mailSent: 'The invitation was emailed to {email}.',
+      mailOff: 'Automatic email is not set up (no SMTP). Copy the message below and send it to {email}.',
+      mailFailed: 'The invitation to {email} could not be sent. Copy the message below and send it yourself.',
       username: 'Username',
       tempPassword: 'Temporary password',
       inviteLink: 'Activation link',

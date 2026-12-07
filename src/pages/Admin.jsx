@@ -7,6 +7,7 @@ import { useAuth } from '../lib/auth.jsx'
 import { api } from '../lib/api.js'
 import { RESTRICTED, TOOL_BY_ID } from '../lib/tools.js'
 import { formatDate, fmtHour, slotEndTime } from '../lib/schedule.js'
+import { inviteMail } from '../lib/invite.js'
 
 export default function Admin() {
   const { t } = useI18n()
@@ -83,9 +84,9 @@ function CredentialsCard({ creds, name, onClose }) {
   const { t, lang } = useI18n()
   if (!creds) return null
 
-  const message = lang === 'hr'
-    ? `Poštovani/a ${name},\n\nvaša prijava za korištenje Centra za tehnološki razvoj Istarske županije je odobrena.\n\nKorisničko ime: ${creds.username}\nPrivremena lozinka: ${creds.password}\n\nAktivirajte račun i postavite vlastitu lozinku na:\n${creds.inviteUrl}\n\nPoveznica vrijedi ${creds.expiresInDays} dana. Javit ćemo vam se s terminom uvodne obuke.\n\nSrdačan pozdrav,\nCTRL`
-    : `Dear ${name},\n\nyour application to use the Technology Development Centre of Istria County has been approved.\n\nUsername: ${creds.username}\nTemporary password: ${creds.password}\n\nActivate your account and set your own password at:\n${creds.inviteUrl}\n\nThe link is valid for ${creds.expiresInDays} days. We will be in touch with an induction slot.\n\nBest regards,\nCTRL`
+  // Same text as the mail, in the applicant's language when the API sent one.
+  const message = inviteMail(creds.lang || lang, name, creds).text
+  const mail = creds.mail
 
   return (
     <div className="panel" style={{ marginBottom: 24, borderColor: 'var(--ok)' }}>
@@ -99,7 +100,14 @@ function CredentialsCard({ creds, name, onClose }) {
         </div>
       </div>
       <div className="panel__body">
-        <p className="small muted" style={{ marginBottom: 16 }}>{t('admin.apps.createdLead')}</p>
+        {mail?.sent ? (
+          <div className="note" style={{ marginBottom: 16 }}>{t('admin.apps.mailSent', { email: mail.to })}</div>
+        ) : mail ? (
+          <div className="note note--warn" style={{ marginBottom: 16 }}>
+            {t(mail.error === 'smtp_off' ? 'admin.apps.mailOff' : 'admin.apps.mailFailed', { email: mail.to })}
+          </div>
+        ) : null}
+        <p className="small muted" style={{ marginBottom: 16 }}>{t(mail?.sent ? 'admin.apps.createdLeadMailed' : 'admin.apps.createdLead')}</p>
         <div className="stack" style={{ gap: 12 }}>
           <CopyBox label={t('admin.apps.username')} value={creds.username} />
           <CopyBox label={t('admin.apps.tempPassword')} value={creds.password} />
@@ -227,7 +235,7 @@ function Applications({ apps, reload }) {
     setBusy(true)
     try {
       const res = await api.post(`/admin/applications/${app.id}/approve`)
-      setCreds({ ...res.credentials, name: `${app.data.firstName} ${app.data.lastName}` })
+      setCreds({ ...res.credentials, mail: res.mail, name: `${app.data.firstName} ${app.data.lastName}` })
       toast(t('admin.apps.approved'))
       reload()
       window.scrollTo(0, 0)

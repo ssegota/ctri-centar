@@ -91,10 +91,30 @@ r = await call('POST', `/admin/applications/${pendingApp.id}/approve`)
 ok('approval returns credentials', r.status === 200 && !!r.data.credentials.password, r.data)
 ok('username derives from the name', r.data.credentials.username === 'ana.kovacic', r.data.credentials)
 ok('invite link points at /set-password', r.data.credentials.inviteUrl.startsWith(`${BASE}/set-password?token=`))
+ok('without SMTP the invite is not sent, and the panel is told why', r.data.mail.to === 'ana@example.com' && r.data.mail.error === 'smtp_off', r.data.mail)
 const creds = r.data.credentials
 const inviteToken = new URL(creds.inviteUrl).searchParams.get('token')
 const memberId = r.data.user.id
 ok('re-approving is rejected', (await call('POST', `/admin/applications/${pendingApp.id}/approve`)).status === 400)
+
+console.log('\n── invite mail ───────────────────────────────────')
+r = await call('GET', '/admin/applications')
+ok('application stores the language, Croatian by default', r.data.applications.find((a) => a.ref === appRef).lang === 'hr')
+const { inviteMail } = await import('../src/lib/invite.js')
+const hrMail = inviteMail('hr', 'Ana Kovačić', creds)
+ok('invite text carries the username, password and link',
+  [creds.username, creds.password, creds.inviteUrl].every((v) => hrMail.text.includes(v)), hrMail)
+ok('English invite for English applicants', inviteMail('en', 'Ana', creds).text.startsWith('Dear Ana'))
+// Unreachable SMTP: the approval must still succeed and say the mail failed.
+Object.assign(process.env, { SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', SMTP_USER: 'ctrl@example.com', SMTP_PASS: 'x' })
+const marko = (await call('GET', '/admin/applications')).data.applications.find((a) => a.data.email === 'marko@example.hr')
+r = await call('POST', `/admin/applications/${marko.id}/approve`)
+ok('approval survives a failed mail', r.status === 200 && r.data.mail.to === 'marko@example.hr' && r.data.mail.sent === false && r.data.mail.error === 'send_failed', r.data.mail)
+r = await call('POST', '/applications', { type: 'individual', lang: 'en', data: {
+  firstName: 'Iva', lastName: 'Horvat', email: 'iva@example.com', motivation: 'Treba mi lemna stanica za prototip.', gdpr: true, safety: true,
+} })
+ok('application survives a failed admin notice', r.status === 201, r.data)
+for (const k of ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS']) delete process.env[k]
 
 console.log('\n── first login forces a password change ──────────')
 cookie = ''
