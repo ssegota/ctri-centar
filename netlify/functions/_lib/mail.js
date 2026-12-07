@@ -8,6 +8,10 @@ const env = (k) => process.env[k] || ''
 
 export const mailConfigured = () => Boolean(env('SMTP_HOST') && env('SMTP_USER') && env('SMTP_PASS'))
 
+// Links in mail that an anonymous visitor triggers must not come from the
+// request's Host header, which the visitor controls. Netlify sets URL itself.
+export const appUrl = () => (env('APP_URL') || env('URL') || 'https://ctrl.unipu.hr').replace(/\/+$/, '')
+
 /** Where "new application" notices go. */
 export const notifyAddress = () => env('NOTIFY_EMAIL') || env('SMTP_USER')
 

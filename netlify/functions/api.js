@@ -16,7 +16,7 @@ import {
 } from './_lib/domain.js'
 import { isValidDate } from '../../src/lib/schedule.js'
 import { inviteMail } from '../../src/lib/invite.js'
-import { notifyAddress, sendMail } from './_lib/mail.js'
+import { appUrl, notifyAddress, sendMail } from './_lib/mail.js'
 
 const MIN_PASSWORD = 10
 const MAX_TOOLS_PER_BOOKING = 12
@@ -197,7 +197,7 @@ async function handleSetPassword(req, url) {
 const APP_TYPES = ['student', 'individual', 'company']
 const APP_TYPE_HR = { student: 'student', individual: 'privatna osoba', company: 'tvrtka' }
 
-async function handleCreateApplication(req, url) {
+async function handleCreateApplication(req) {
   const body = await readJson(req)
   const type = APP_TYPES.includes(body.type) ? body.type : null
   if (!type) throw bad('invalid type', 'bad_type')
@@ -277,7 +277,7 @@ async function handleCreateApplication(req, url) {
       'Obrazloženje:',
       motivation,
       '',
-      `Pregled i odobrenje: ${url.origin}/admin`,
+      `Pregled i odobrenje: ${appUrl()}/admin`,
     ].filter((l) => l != null).join('\n'),
   })
 
@@ -656,7 +656,7 @@ export default async function handler(req, context) {
     if (path === '/auth/set-password' && method === 'POST') return await handleSetPassword(req, url)
 
     /* --- public application form --- */
-    if (path === '/applications' && method === 'POST') return await handleCreateApplication(req, url)
+    if (path === '/applications' && method === 'POST') return await handleCreateApplication(req)
 
     /* --- admin: applications --- */
     if (path === '/admin/applications' && method === 'GET') {

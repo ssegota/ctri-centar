@@ -105,6 +105,8 @@ const hrMail = inviteMail('hr', 'Ana Kovačić', creds)
 ok('invite text carries the username, password and link',
   [creds.username, creds.password, creds.inviteUrl].every((v) => hrMail.text.includes(v)), hrMail)
 ok('English invite for English applicants', inviteMail('en', 'Ana', creds).text.startsWith('Dear Ana'))
+const { appUrl } = await import('../netlify/functions/_lib/mail.js')
+ok('notice links ignore the request Host', appUrl() === 'https://ctrl.unipu.hr', appUrl())
 // Unreachable SMTP: the approval must still succeed and say the mail failed.
 Object.assign(process.env, { SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', SMTP_USER: 'ctrl@example.com', SMTP_PASS: 'x' })
 const marko = (await call('GET', '/admin/applications')).data.applications.find((a) => a.data.email === 'marko@example.hr')
