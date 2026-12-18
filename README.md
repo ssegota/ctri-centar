@@ -79,7 +79,7 @@ There is still no public sign-up; the flow is deliberate:
 
 With SMTP configured (see `.env.example`), approval mails the invite to the
 applicant in the language they applied in, and every new application is
-announced to `NOTIFY_EMAIL`. The panel shows whether the invite went out; when
+announced to `NOTIFY_EMAIL`, as is every new booking. The panel shows whether the invite went out; when
 it did not (no SMTP, or the server refused), it shows the same message for
 copying, as before. Mail lives in `netlify/functions/_lib/mail.js`, the invite
 text in `src/lib/invite.js`.

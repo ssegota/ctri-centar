@@ -545,6 +545,22 @@ async function handleCreateReservation(req) {
   })
   if (failure) throw new HttpError(409, failure.code, failure.code)
 
+  const pending = created.some((r) => r.status === 'pending')
+  await sendMail({
+    to: notifyAddress(),
+    replyTo: user.email,
+    subject: `${pending ? 'Rezervacija čeka odobrenje' : 'Nova rezervacija'}: ${tools.map((t) => t.name.hr).join(', ')} (${date})`,
+    text: [
+      `${user.name} (${user.email}) rezervirao/la je opremu.`,
+      '',
+      `Datum: ${date}, ${hour}:00–${hour + hours}:00`,
+      ...created.map((r) => `- ${TOOL_BY_ID[r.toolId].name.hr}${r.status === 'pending' ? ' (čeka odobrenje — nema uvod u rad)' : ''}`),
+      note ? `\nNapomena:\n${note}` : null,
+      '',
+      `Pregled: ${appUrl()}/admin`,
+    ].filter((l) => l != null).join('\n'),
+  })
+
   // `reservation` is kept for callers that booked a single tool.
   return json({ reservations: created, reservation: created[0], groupId }, { status: 201 })
 }
