@@ -70,7 +70,7 @@ export default {
       { v: '68', l: 'vrsta opreme u katalogu' },
       { v: '138', l: 'pojedinačnih jedinica' },
       { v: '6', l: 'radnih zona' },
-      { v: '12 h', l: 'dnevno otvoreno' },
+      { v: '0 €', l: 'članarine i naknade' },
     ],
 
     audienceEyebrow: 'Za koga',
@@ -81,7 +81,7 @@ export default {
       {
         t: 'Studenti',
         d: 'Za završne i diplomske radove, natjecateljske timove i projekte izvan nastave.',
-        pts: ['Pristup uz važeći studentski status', 'Prednost pri rezervaciji izvan radnog vremena', 'Mentorska podrška za tehničke odluke'],
+        pts: ['Pristup uz važeći studentski status', 'Mentorska podrška za tehničke odluke'],
       },
       {
         t: 'Privatne osobe',
@@ -170,12 +170,9 @@ export default {
     contactLead: 'Za pitanja o korištenju, obuci ili suradnji.',
     contact: {
       addressLabel: 'Adresa',
-      hoursLabel: 'Radno vrijeme',
       emailLabel: 'E-pošta',
       phoneLabel: 'Telefon',
       address: 'Alda Negrija 6, 52100 Pula',
-      hours: 'Pon – Pet, 08:00 – 20:00',
-      hoursNote: 'Vikendom zatvoreno',
       email: 'sbaressis@unipu.hr',
       phone: 'Uskoro',
     },
@@ -217,7 +214,7 @@ export default {
     bookThis: 'Rezerviraj termin',
     loginToBook: 'Prijavite se za rezervaciju',
     applyToBook: 'Prijavite se za korištenje Centra',
-    noBookingNote: 'Ova stavka ne rezervira se unaprijed. Dostupna je svim korisnicima u prostoru tijekom radnog vremena.',
+    noBookingNote: 'Ova stavka ne rezervira se unaprijed. Dostupna je svim korisnicima u prostoru.',
     restrictedNote: 'Za ovu opremu potrebna je obuka. Vaša rezervacija bit će poslana na odobrenje dok obuka ne bude evidentirana.',
     trainedNote: 'Evidentirana vam je obuka za ovu opremu, pa se rezervacije potvrđuju odmah.',
     cats: {

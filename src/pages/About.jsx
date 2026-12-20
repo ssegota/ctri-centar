@@ -132,13 +132,6 @@ export default function About() {
             </div>
             <div className="card card--pad-sm">
               <div className="tiny faint" style={{ fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: 6 }}>
-                {t('about.contact.hoursLabel')}
-              </div>
-              <div style={{ fontWeight: 700 }}>{t('about.contact.hours')}</div>
-              <div className="small muted">{t('about.contact.hoursNote')}</div>
-            </div>
-            <div className="card card--pad-sm">
-              <div className="tiny faint" style={{ fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: 6 }}>
                 {t('about.contact.emailLabel')}
               </div>
               <a href={`mailto:${t('about.contact.email')}`} style={{ fontWeight: 700, color: 'var(--teal)' }}>{t('about.contact.email')}</a>

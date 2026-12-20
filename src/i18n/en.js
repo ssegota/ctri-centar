@@ -70,7 +70,7 @@ export default {
       { v: '68', l: 'types of equipment catalogued' },
       { v: '138', l: 'individual units' },
       { v: '6', l: 'working zones' },
-      { v: '12 h', l: 'open daily' },
+      { v: '€0', l: 'membership and fees' },
     ],
 
     audienceEyebrow: 'Who it is for',
@@ -81,7 +81,7 @@ export default {
       {
         t: 'Students',
         d: 'For final-year and master’s projects, competition teams and work outside the curriculum.',
-        pts: ['Access with valid student status', 'Priority for out-of-hours bookings', 'Mentoring support on technical decisions'],
+        pts: ['Access with valid student status', 'Mentoring support on technical decisions'],
       },
       {
         t: 'Individuals',
@@ -170,12 +170,9 @@ export default {
     contactLead: 'For questions about access, training or partnerships.',
     contact: {
       addressLabel: 'Address',
-      hoursLabel: 'Opening hours',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       address: 'Alda Negrija 6, 52100 Pula, Croatia',
-      hours: 'Mon – Fri, 08:00 – 20:00',
-      hoursNote: 'Closed at weekends',
       email: 'sbaressis@unipu.hr',
       phone: 'Coming soon',
     },
@@ -217,7 +214,7 @@ export default {
     bookThis: 'Book a slot',
     loginToBook: 'Sign in to book',
     applyToBook: 'Apply for access to book',
-    noBookingNote: 'This item is not booked in advance. It is available to every member in the space during opening hours.',
+    noBookingNote: 'This item is not booked in advance. It is available to every member in the space.',
     restrictedNote: 'This equipment requires training. Your booking will be sent for approval until your induction is recorded.',
     trainedNote: 'Your induction for this equipment is on record, so bookings are confirmed immediately.',
     cats: {
