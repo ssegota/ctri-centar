@@ -8,6 +8,6 @@
 .netlify/
 deploy/
 design/
-tools/
+/tools/
 scripts/
 README.md
