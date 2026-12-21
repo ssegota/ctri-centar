@@ -9,6 +9,7 @@ function ToolCard({ tool }) {
   const { t, lang } = useI18n()
   return (
     <Link to={`/tools/${tool.id}`} className="tcard">
+      {tool.img && <img className="tcard__img" src={tool.img} alt="" loading="lazy" width="640" height="640" />}
       <div className="tcard__top">
         <span className="tcard__cat">{t(`tools.cats.${tool.cat}`)}</span>
         {tool.qty > 1 && <span className="badge">{tool.qty} ×</span>}

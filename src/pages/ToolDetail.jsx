@@ -66,6 +66,7 @@ export default function ToolDetail() {
           </div>
 
           <aside className="detail-side">
+            {tool.img && <img className="detail-img" src={tool.img} alt={tool.name[lang]} width="640" height="640" />}
             <div className="panel">
               <div className="panel__head">
                 <div className="row" style={{ gap: 8 }}>

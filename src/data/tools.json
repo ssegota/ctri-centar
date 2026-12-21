@@ -80,7 +80,8 @@
     "abbr": {
       "hr": "3D pisač",
       "en": "3D printer"
-    }
+    },
+    "img": "/tools/3d-printer-k2.webp"
   },
   {
     "id": "3d-scanner-otter",
@@ -140,7 +141,8 @@
       "scanning",
       "reverzno inzenjerstvo",
       "digitalizacija"
-    ]
+    ],
+    "img": "/tools/3d-scanner-otter.webp"
   },
   {
     "id": "table-saw",
@@ -1290,7 +1292,9 @@
       "tinol",
       "solder",
       "elektronika"
-    ]
+    ],
+    "model": "Zhongdi ZD-8917B",
+    "img": "/tools/soldering-station.webp"
   },
   {
     "id": "oscilloscope",
@@ -1336,7 +1340,9 @@
       "signal",
       "valni oblik",
       "waveform"
-    ]
+    ],
+    "model": "UNI-T UPO1202CS",
+    "img": "/tools/oscilloscope.webp"
   },
   {
     "id": "function-gen",
@@ -1371,7 +1377,9 @@
       "waveform",
       "funkcijski",
       "signal generator"
-    ]
+    ],
+    "model": "Joy-IT JT-PSG9080",
+    "img": "/tools/function-gen.webp"
   },
   {
     "id": "lab-psu",
@@ -1412,7 +1420,9 @@
       "laboratorijski",
       "struja",
       "napon"
-    ]
+    ],
+    "model": "UNI-T UTP3303-II",
+    "img": "/tools/lab-psu.webp"
   },
   {
     "id": "bench-dmm",
@@ -1421,7 +1431,7 @@
     "bookable": true,
     "restricted": false,
     "maxHours": 6,
-    "model": "UT-802",
+    "model": "UNI-T UT802",
     "name": {
       "hr": "Stolni multimetar UT-802",
       "en": "Bench multimeter UT-802"
@@ -1449,7 +1459,8 @@
       "napon",
       "struja",
       "otpor"
-    ]
+    ],
+    "img": "/tools/bench-dmm.webp"
   },
   {
     "id": "handheld-dmm",
@@ -1478,7 +1489,9 @@
       "napon",
       "struja",
       "otpor"
-    ]
+    ],
+    "model": "UNI-T UT60S",
+    "img": "/tools/handheld-dmm.webp"
   },
   {
     "id": "clamp-meter",
@@ -1511,7 +1524,9 @@
       "struja",
       "current",
       "amperemetar"
-    ]
+    ],
+    "model": "UNI-T UT202T",
+    "img": "/tools/clamp-meter.webp"
   },
   {
     "id": "breadboard",
@@ -1600,7 +1615,8 @@
       "stipaljke",
       "drzac",
       "holder"
-    ]
+    ],
+    "img": "/tools/helping-hands.webp"
   },
   {
     "id": "solder-mat",
@@ -1632,7 +1648,9 @@
       "soldering",
       "podloga",
       "mat"
-    ]
+    ],
+    "model": "Goobay 61670",
+    "img": "/tools/solder-mat.webp"
   },
   {
     "id": "magnifier-lamp",
@@ -1671,7 +1689,8 @@
       "lamp",
       "rasvjeta",
       "smd"
-    ]
+    ],
+    "img": "/tools/magnifier-lamp.webp"
   },
   {
     "id": "head-magnifier",
@@ -1703,7 +1722,8 @@
       "magnifier",
       "naglavno",
       "loupe"
-    ]
+    ],
+    "img": "/tools/head-magnifier.webp"
   },
   {
     "id": "antistatic-mat",
@@ -1771,7 +1791,9 @@
       "infrared",
       "temperatura",
       "mjerenje"
-    ]
+    ],
+    "model": "UNI-T UTi32",
+    "img": "/tools/thermal-camera.webp"
   },
   {
     "id": "laser-meter",
@@ -1803,7 +1825,9 @@
       "laser",
       "mjerenje udaljenosti",
       "distance"
-    ]
+    ],
+    "model": "UNI-T LM120A",
+    "img": "/tools/laser-meter.webp"
   },
   {
     "id": "lux-meter",
@@ -1836,7 +1860,9 @@
       "rasvjeta",
       "lighting",
       "mjerenje svjetla"
-    ]
+    ],
+    "model": "UNI-T UT383S",
+    "img": "/tools/lux-meter.webp"
   },
   {
     "id": "anemometer",
@@ -1869,7 +1895,9 @@
       "ventilacija",
       "ventilation",
       "brzina zraka"
-    ]
+    ],
+    "model": "UNI-T UT363S",
+    "img": "/tools/anemometer.webp"
   },
   {
     "id": "tachometer",
@@ -1895,7 +1923,9 @@
       "rpm",
       "brzina vrtnje",
       "speed"
-    ]
+    ],
+    "model": "UNI-T UT373",
+    "img": "/tools/tachometer.webp"
   },
   {
     "id": "thermometer",
@@ -1927,7 +1957,9 @@
       "temperature",
       "sonda",
       "probe"
-    ]
+    ],
+    "model": "UNI-T UT320D",
+    "img": "/tools/thermometer.webp"
   },
   {
     "id": "sound-meter",
@@ -1955,7 +1987,9 @@
       "db",
       "zvuk",
       "sound"
-    ]
+    ],
+    "model": "UNI-T UT353",
+    "img": "/tools/sound-meter.webp"
   },
   {
     "id": "cable-tester",
@@ -1983,7 +2017,9 @@
       "ethernet",
       "rj45",
       "kabel"
-    ]
+    ],
+    "model": "UNI-T UT681C",
+    "img": "/tools/cable-tester.webp"
   },
   {
     "id": "usb-tester",
@@ -2010,7 +2046,9 @@
       "consumption",
       "punjenje",
       "charging"
-    ]
+    ],
+    "model": "Joy-IT JT-UM25C",
+    "img": "/tools/usb-tester.webp"
   },
   {
     "id": "aio-workstation",
@@ -2071,7 +2109,9 @@
       "windows",
       "radna stanica",
       "workstation"
-    ]
+    ],
+    "model": "Lenovo ThinkCentre neo 50a 27 Gen 5",
+    "img": "/tools/aio-workstation.webp"
   },
   {
     "id": "mini-pc",
@@ -2129,7 +2169,9 @@
       "linux",
       "racunalo",
       "embedded"
-    ]
+    ],
+    "model": "Raspberry Pi 5 (16 GB)",
+    "img": "/tools/mini-pc.webp"
   },
   {
     "id": "portable-screen",
@@ -2168,7 +2210,9 @@
       "display",
       "ekran",
       "screen"
-    ]
+    ],
+    "model": "Acer PM161Q",
+    "img": "/tools/portable-screen.webp"
   },
   {
     "id": "workbench",
