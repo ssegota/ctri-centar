@@ -191,7 +191,9 @@
     "abbr": {
       "hr": "Stolna pila",
       "en": "Table saw"
-    }
+    },
+    "model": "Bosch Professional GTS 10 J",
+    "img": "/tools/table-saw.webp"
   },
   {
     "id": "mitre-saw",
@@ -234,7 +236,9 @@
     "abbr": {
       "hr": "Preklopna pila",
       "en": "Mitre saw"
-    }
+    },
+    "model": "Scheppach HM305SL",
+    "img": "/tools/mitre-saw.webp"
   },
   {
     "id": "planer",
@@ -272,7 +276,9 @@
     "abbr": {
       "hr": "Blanjalica",
       "en": "Planer"
-    }
+    },
+    "model": "Scheppach HMS850",
+    "img": "/tools/planer.webp"
   },
   {
     "id": "wood-router",
@@ -315,7 +321,9 @@
     "abbr": {
       "hr": "Glodalica",
       "en": "Router"
-    }
+    },
+    "model": "Bosch Professional GOF 130",
+    "img": "/tools/wood-router.webp"
   },
   {
     "id": "belt-sander",
@@ -358,7 +366,9 @@
     "abbr": {
       "hr": "Tračna brusilica",
       "en": "Belt sander"
-    }
+    },
+    "model": "Scheppach BTS800 / BTS900",
+    "img": "/tools/belt-sander.webp"
   },
   {
     "id": "orbital-sander",
@@ -444,7 +454,9 @@
     "abbr": {
       "hr": "Višenamjenski alat",
       "en": "Multi-tool"
-    }
+    },
+    "model": "Bosch PMF 350 CES",
+    "img": "/tools/multi-tool.webp"
   },
   {
     "id": "drill-press",
@@ -492,7 +504,9 @@
     "abbr": {
       "hr": "Stolna bušilica",
       "en": "Drill press"
-    }
+    },
+    "model": "Scheppach TBM250",
+    "img": "/tools/drill-press.webp"
   },
   {
     "id": "drill-kit",
@@ -538,7 +552,9 @@
     "abbr": {
       "hr": "Set bušilica",
       "en": "Drill set"
-    }
+    },
+    "model": "Scheppach IXES 20V BPS100",
+    "img": "/tools/drill-kit.webp"
   },
   {
     "id": "micro-mill",
@@ -576,7 +592,9 @@
       "milling",
       "cnc",
       "precizna obrada"
-    ]
+    ],
+    "model": "Proxxon MF 70",
+    "img": "/tools/micro-mill.webp"
   },
   {
     "id": "rotary-tool",
@@ -616,7 +634,9 @@
       "rezanje",
       "poliranje",
       "rotary"
-    ]
+    ],
+    "model": "Dremel 3000",
+    "img": "/tools/rotary-tool.webp"
   },
   {
     "id": "rotary-stand",
@@ -647,7 +667,9 @@
       "dremel",
       "stalak",
       "stand"
-    ]
+    ],
+    "model": "Dremel Workstation 220",
+    "img": "/tools/rotary-stand.webp"
   },
   {
     "id": "bench-vise",
@@ -2383,7 +2405,9 @@
     "abbr": {
       "hr": "Kompresor",
       "en": "Compressor"
-    }
+    },
+    "model": "Scheppach HC51V",
+    "img": "/tools/compressor.webp"
   },
   {
     "id": "wet-dry-vac",
@@ -2423,7 +2447,9 @@
       "cleaning",
       "piljevina",
       "dust"
-    ]
+    ],
+    "model": "Scheppach VC30 Premium",
+    "img": "/tools/wet-dry-vac.webp"
   },
   {
     "id": "cable-reel",
